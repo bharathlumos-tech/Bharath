@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumos Learning - Interactive Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: white;
+            border-bottom: 2px solid #e0e0e0;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #4285f4;
+        }
+
+        .logo::before {
+            content: "🌟";
+            margin-right: 8px;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-bar input {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 300px;
+        }
+
+        .search-bar select {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .search-btn {
+            background: #4285f4;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 15px;
+            color: #666;
+            font-size: 20px;
+        }
+
+        .main-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        .sidebar {
+            width: 230px;
+            background: #4285f4;
+            color: white;
+            padding: 0;
+        }
+
+        .sidebar-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-item:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .sidebar-item.active {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .content-area {
+            flex: 1;
+            padding: 20px;
+            position: relative;
+        }
+
+        .page-header {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .breadcrumb {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .error-message {
+            background: #fff3f3;
+            border: 1px solid #ffcccc;
+            color: #d32f2f;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .upgrade-message {
+            background: #fff9e6;
+            border: 1px solid #ffd700;
+            color: #856404;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .upgrade-message h3 {
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 20px;
+        }
+
+        .upgrade-message p {
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .upgrade-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(238, 90, 36, 0.3);
+        }
+
+        .upgrade-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(238, 90, 36, 0.4);
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+
+        .table-header {
+            background: #4285f4;
+            color: white;
+            padding: 15px 20px;
+            font-weight: bold;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 2fr 1fr 1fr;
+            gap: 20px;
+        }
+
+        .table-row {
+            padding: 15px 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 2fr 1fr 1fr;
+            gap: 20px;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .subscription-section {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .subscription-header {
+            background: #4285f4;
+            color: white;
+            padding: 15px 20px;
+            margin: -20px -20px 20px -20px;
+            font-weight: bold;
+            display: grid;
+            grid-template-columns: 2fr 1fr 2fr 3fr 1fr;
+            gap: 20px;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .subscription-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 2fr 3fr 1fr;
+            gap: 20px;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .program-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #4285f4, #34a853);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .professional-section {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .professional-header {
+            background: #4285f4;
+            color: white;
+            padding: 15px 20px;
+            margin: -20px -20px 20px -20px;
+            font-weight: bold;
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 20px;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .professional-row {
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 20px;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .professional-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff4081, #e91e63);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            margin-right: 15px;
+        }
+
+        .explore-btn {
+            background: #4285f4;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .show-more {
+            color: #4285f4;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">Lumos Learning</div>
+        <div class="search-bar">
+            <input type="text" placeholder="Search">
+            <select>
+                <option>Document Search</option>
+            </select>
+            <button class="search-btn">🔍</button>
+        </div>
+        <div class="nav-icons">
+            <span>🏠</span>
+            <span>❓</span>
+            <span>💬</span>
+            <span>👤</span>
+            <span>⚙️</span>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-item">📚 Get Started</div>
+            <div class="sidebar-item">📝 Assign Practice</div>
+            <div class="sidebar-item">📖 My Lessons</div>
+            <div class="sidebar-item">📚 Vocabulary Practice</div>
+            <div class="sidebar-item">📁 Resources</div>
+            <div class="sidebar-item">🎯 Guided practice</div>
+            <div class="sidebar-item">👨‍🏫 Prof. Development</div>
+            <div class="sidebar-item">👤 Account</div>
+            <div class="sidebar-item active" id="my-students">👥 My Students</div>
+            <div class="sidebar-item">📌 My Stickies</div>
+            <div class="sidebar-item">👤 My Account</div>
+            <div class="sidebar-item" id="subscriptions-nav">📋 My Subscriptions</div>
+            <div class="sidebar-item">👤 My Profile</div>
+            <div class="sidebar-item">📄 My Worksheets</div>
+            <div class="sidebar-item">📚 Your Programs</div>
+            <div class="sidebar-item">➕ New Courses</div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <!-- Add Students Page -->
+            <div id="add-students-page">
+                <div class="page-header">
+                    <div class="breadcrumb">MY STUDENTS > ADD STUDENTS</div>
+                    <button class="close-btn">✕</button>
+                </div>
+
+                <div class="error-message">
+                    Student limit reached. Please contact support for additional licenses.
+                </div>
+
+                <div class="upgrade-message fade-in" id="upgrade-message">
+                    <h3>📚 Limited Access Account</h3>
+                    <p>As a book customer, your account comes with limited access, meaning you cannot add more than one student per book. To add more students, you will need to subscribe to our program.</p>
+                    <button class="upgrade-btn" id="upgrade-button" onclick="redirectToSubscriptions()">
+                        Click here to Upgrade
+                    </button>
+                    <p style="margin-top: 15px; font-size: 14px;">This will grant you full access to the course, including digital workbooks for practice with actual tests.</p>
+                </div>
+            </div>
+
+            <!-- My Subscriptions Page -->
+            <div id="subscriptions-page" class="hidden">
+                <div class="page-header">
+                    <div class="breadcrumb">◀ My Subscriptions</div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; margin: 20px 0;">
+                    <div style="text-align: center; flex: 1; padding: 20px; background: #f8f9fa; margin: 0 10px; border-radius: 8px;">
+                        <h3>My tedBooks</h3>
+                    </div>
+                    <div style="text-align: center; flex: 1; padding: 20px; background: #f8f9fa; margin: 0 10px; border-radius: 8px;">
+                        <h3>Available Online Programs</h3>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <div>My Program</div>
+                        <div>Grade</div>
+                        <div>Subject</div>
+                        <div>Assessment</div>
+                        <div>Plan</div>
+                        <div></div>
+                    </div>
+                    <div class="table-row">
+                        <div>Lumos StepUp</div>
+                        <div>3</div>
+                        <div>Math</div>
+                        <div>NJSLA</div>
+                        <div>Free</div>
+                        <div><button style="background: #dc3545; color: white; border: none; padding: 5px 15px; border-radius: 15px; cursor: pointer;">Upgrade</button></div>
+                    </div>
+                </div>
+
+                <div class="subscription-section">
+                    <div class="subscription-header">
+                        <div>Lumos K-12 Program</div>
+                        <div>Grades</div>
+                        <div>Subscription Type</div>
+                        <div>Description</div>
+                        <div></div>
+                    </div>
+                    <div class="subscription-row">
+                        <div style="display: flex; align-items: center;">
+                            <div class="program-icon">📚</div>
+                            <div>
+                                <div style="font-weight: bold;">Lumos StepUp</div>
+                            </div>
+                        </div>
+                        <div>3 to 12</div>
+                        <div>Classroom Tools,Free,Monthly,Yearly</div>
+                        <div>
+                            <div>Developed by expert teachers, StepUp Programs help students through grades 3 to 12 to succeed on the state assessments.</div>
+                            <div class="show-more">Show more...</div>
+                        </div>
+                        <div><button class="explore-btn">▶</button></div>
+                    </div>
+                </div>
+
+                <div class="professional-section">
+                    <div class="professional-header">
+                        <div>Professional Development Program</div>
+                        <div>Description</div>
+                        <div>Explore</div>
+                    </div>
+                    <div class="professional-row">
+                        <div style="display: flex; align-items: center;">
+                            <div class="professional-icon">❤️</div>
+                            <div>
+                                <div style="font-weight: bold;">CTLE</div>
+                            </div>
+                        </div>
+                        <div>
+                            <div>Enroll in our comprehensive online Teacher Professional Development Course, specifically designed to enhance your expertise in State Assessments.</div>
+                            <div class="show-more">Show more...</div>
+                        </div>
+                        <div><button class="explore-btn">▶</button></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 'add-students';
+
+        function redirectToSubscriptions() {
+            // Hide the add students page
+            document.getElementById('add-students-page').classList.add('hidden');
+            
+            // Show the subscriptions page with animation
+            const subscriptionsPage = document.getElementById('subscriptions-page');
+            subscriptionsPage.classList.remove('hidden');
+            subscriptionsPage.classList.add('fade-in');
+            
+            // Update sidebar active state
+            document.getElementById('my-students').classList.remove('active');
+            document.getElementById('subscriptions-nav').classList.add('active');
+            
+            currentPage = 'subscriptions';
+        }
+
+        // Add click handler for My Students in sidebar
+        document.getElementById('my-students').addEventListener('click', function() {
+            if (currentPage === 'subscriptions') {
+                // Hide subscriptions page
+                document.getElementById('subscriptions-page').classList.add('hidden');
+                
+                // Show add students page
+                const addStudentsPage = document.getElementById('add-students-page');
+                addStudentsPage.classList.remove('hidden');
+                addStudentsPage.classList.add('fade-in');
+                
+                // Update sidebar active state
+                document.getElementById('subscriptions-nav').classList.remove('active');
+                this.classList.add('active');
+                
+                currentPage = 'add-students';
+            }
+        });
+
+        // Add click handler for My Subscriptions in sidebar
+        document.getElementById('subscriptions-nav').addEventListener('click', function() {
+            redirectToSubscriptions();
+        });
+
+        // Show upgrade message after a brief delay for demonstration
+        setTimeout(() => {
+            const upgradeMessage = document.getElementById('upgrade-message');
+            upgradeMessage.style.display = 'block';
+        }, 1000);
+    </script>
+</body>
+</html>
